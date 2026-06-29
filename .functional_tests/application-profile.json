@@ -1,0 +1,96 @@
+{
+  "applicationType": "HTML_UI",
+  "frameworkSignals": {
+    "springBoot": true,
+    "restController": true,
+    "mvcController": false,
+    "uiFramework": "HTML",
+    "hasUi": true,
+    "legacyEnterprise": false,
+    "openApiSpec": null,
+    "springBootPackage": "com.example.project"
+  },
+  "recommendedFunctionalTools": [
+    "SELENIUM",
+    "PLAYWRIGHT",
+    "MOCK_MVC"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/all",
+      "source_file": "AuthController.java",
+      "controller": "AuthController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "GET",
+      "path": "/get",
+      "source_file": "AuthController.java",
+      "controller": "AuthController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "GET",
+      "path": "/profile",
+      "source_file": "AuthController.java",
+      "controller": "AuthController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "POST",
+      "path": "/add",
+      "source_file": "AuthController.java",
+      "controller": "AuthController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "PUT",
+      "path": "/update",
+      "source_file": "AuthController.java",
+      "controller": "AuthController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "DELETE",
+      "path": "/delete",
+      "source_file": "AuthController.java",
+      "controller": "AuthController",
+      "route_type": "rest_api"
+    }
+  ],
+  "uiRoutes": [
+    {
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "component": "LoginPage"
+    },
+    {
+      "route": "/profile",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "component": "ProfilePage"
+    },
+    {
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "component": "RegistrationPage"
+    }
+  ],
+  "runtime": {
+    "requiresServerStartup": true,
+    "defaultPort": 8080,
+    "allocatedPort": 63779,
+    "baseUrl": "http://localhost:63779"
+  },
+  "_existing_tests_for_validation": {
+    "MOCK_MVC": [
+      "src/test/java/com/example/project/MigrationSmokeTest.java",
+      "src/test/java/com/example/project/ProjectApplicationTests.java",
+      "src/test/java/com/example/project/model/UserTest.java",
+      "src/test/java/com/example/project/service/UserServiceTest.java"
+    ]
+  }
+}

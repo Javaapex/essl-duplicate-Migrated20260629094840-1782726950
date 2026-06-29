@@ -1,0 +1,657 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_source_analysis",
+    "llmEnhanced": false,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 6,
+    "uiRoutesDetected": 3,
+    "pagesAnalyzed": 6,
+    "message": "Generated from deep source analysis: 6 API endpoint(s), 3 UI route(s), 6 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+  },
+  "tests": [
+    {
+      "name": "Verify / displays heading Sign in to your account",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Sign in to your account"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Enter email\"]",
+          "value": "test@example.com"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Enter password\"]",
+          "value": "TestPassword123!"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Login\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Exception"
+        }
+      ],
+      "component": "LoginPage"
+    },
+    {
+      "name": "Page / renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Sign in to your account"
+        }
+      ]
+    },
+    {
+      "name": "Submit empty form on / shows validation error",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Login\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ],
+      "component": "LoginPage"
+    },
+    {
+      "name": "Verify / displays heading Sign in to your account",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Sign in to your account"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Enter email\"]",
+          "value": "test@example.com"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Enter password\"]",
+          "value": "TestPassword123!"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Login\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Exception"
+        }
+      ],
+      "component": "LoginPage"
+    },
+    {
+      "name": "Page / renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Sign in to your account"
+        }
+      ]
+    },
+    {
+      "name": "Submit empty form on / shows validation error",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/",
+      "source_file": "index.html",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Login\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ],
+      "component": "LoginPage"
+    },
+    {
+      "name": "Verify /profile displays heading Profile Information",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/profile",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/profile"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Profile Information"
+        }
+      ],
+      "component": "ProfilePage"
+    },
+    {
+      "name": "Page /profile renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/profile",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/profile"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Profile Information"
+        }
+      ]
+    },
+    {
+      "name": "Verify /profile displays heading Profile Information",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/profile",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/profile"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Profile Information"
+        }
+      ],
+      "component": "ProfilePage"
+    },
+    {
+      "name": "Page /profile renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/profile",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/profile"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Profile Information"
+        }
+      ]
+    },
+    {
+      "name": "Verify /register displays heading Registration",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/register"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Registration"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Firstname\"]",
+          "value": "Firstname"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Lastname\"]",
+          "value": "Lastname"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Email\"]",
+          "value": "test@example.com"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Password\"]",
+          "value": "TestPassword123!"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Birthdate\"]",
+          "value": "2026-01-15"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Phone\"]",
+          "value": "Phone"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Address\"]",
+          "value": "Address"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Register\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Exception"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "a[href*='/']"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "a[href*='/']"
+        }
+      ],
+      "component": "RegistrationPage"
+    },
+    {
+      "name": "Page /register renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/register"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Registration"
+        }
+      ]
+    },
+    {
+      "name": "Submit empty form on /register shows validation error",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/register"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Register\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ],
+      "component": "RegistrationPage"
+    },
+    {
+      "name": "Verify /register displays heading Registration",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/register"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Registration"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Firstname\"]",
+          "value": "Firstname"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Lastname\"]",
+          "value": "Lastname"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Email\"]",
+          "value": "test@example.com"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Password\"]",
+          "value": "TestPassword123!"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Birthdate\"]",
+          "value": "2026-01-15"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Phone\"]",
+          "value": "Phone"
+        },
+        {
+          "type": "fill",
+          "locator": "[placeholder=\"Address\"]",
+          "value": "Address"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Register\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Exception"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "a[href*='/']"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "a[href*='/']"
+        }
+      ],
+      "component": "RegistrationPage"
+    },
+    {
+      "name": "Page /register renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/register"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_visible",
+          "text": "Registration"
+        }
+      ]
+    },
+    {
+      "name": "Submit empty form on /register shows validation error",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/register",
+      "source_file": "App.js",
+      "page_type": "spa_route",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/register"
+        },
+        {
+          "type": "click",
+          "locator": "button:has-text(\"Register\"), input[type=submit], button"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ],
+      "component": "RegistrationPage"
+    },
+    {
+      "name": "Spring Boot application context loads (com.example.project)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/",
+      "expectedStatus": 200,
+      "source_file": "SpringBootApplication",
+      "controller": "com.example.project"
+    },
+    {
+      "name": "MockMVC: GET /all returns 2xx (AuthController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/all",
+      "expectedStatus": 200,
+      "method": "GET",
+      "source_file": "AuthController.java",
+      "controller": "AuthController"
+    },
+    {
+      "name": "MockMVC: GET /get returns 2xx (AuthController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/get",
+      "expectedStatus": 200,
+      "method": "GET",
+      "source_file": "AuthController.java",
+      "controller": "AuthController"
+    },
+    {
+      "name": "MockMVC: GET /profile returns 2xx (AuthController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/profile",
+      "expectedStatus": 200,
+      "method": "GET",
+      "source_file": "AuthController.java",
+      "controller": "AuthController"
+    },
+    {
+      "name": "MockMVC: POST /add returns 2xx (AuthController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/add",
+      "expectedStatus": 200,
+      "method": "POST",
+      "source_file": "AuthController.java",
+      "controller": "AuthController"
+    },
+    {
+      "name": "MockMVC: PUT /update returns 2xx (AuthController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/update",
+      "expectedStatus": 200,
+      "method": "PUT",
+      "source_file": "AuthController.java",
+      "controller": "AuthController"
+    },
+    {
+      "name": "MockMVC: DELETE /delete returns 2xx (AuthController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/delete",
+      "expectedStatus": 200,
+      "method": "DELETE",
+      "source_file": "AuthController.java",
+      "controller": "AuthController"
+    }
+  ]
+}
